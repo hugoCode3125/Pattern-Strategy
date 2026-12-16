@@ -20,6 +20,44 @@ Le package `ma.horse.strategy` contient l'interface et ses implémentations. Le 
 
 Le point d'entrée `ma.horse.Main` crée le contexte, remplace sa stratégie par `StrategyImpl2` et appelle `effectuerOperation`.
 
+## Diagramme de classes
+
+```mermaid
+classDiagram
+    class Strategy {
+        <<interface>>
+        +operation()
+    }
+    class StrategyImpl1 {
+        +operation()
+    }
+    class StrategyImpl2 {
+        +operation()
+    }
+    class StrategyImpl3 {
+        +operation()
+    }
+    class DefaultStrategyImpl {
+        +operation()
+    }
+    class Context {
+        -Strategy strategy
+        +effectuerOperation()
+    }
+    class Main {
+        +main(args)
+    }
+    StrategyImpl1 ..|> Strategy
+    StrategyImpl2 ..|> Strategy
+    StrategyImpl3 ..|> Strategy
+    DefaultStrategyImpl ..|> Strategy
+    Context o-- Strategy
+    Main ..> Context
+    Main ..> StrategyImpl2
+```
+
+`Context` détient une `Strategy` et délègue l'opération à son implémentation courante. Les quatre classes `StrategyImpl1`, `StrategyImpl2`, `StrategyImpl3` et `DefaultStrategyImpl` fournissent chacune une version de `operation`.
+
 ## Installation et lancement
 
 Prérequis : Java 25 et Maven.
